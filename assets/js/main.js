@@ -61,3 +61,64 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+// ======================================
+// FOUNDRY ENGINEERING HUB
+// SPA ROUTER
+// ======================================
+
+const pages = {
+    dashboard: `
+        <h2>Dashboard</h2>
+        <p>Welcome to Foundry Engineering Hub.</p>
+    `,
+
+    calculator: `
+        <h2>Foundry Calculator</h2>
+        <p>Engineering calculation tools.</p>
+    `,
+
+    metallurgy: `
+        <h2>Metallurgy Database</h2>
+        <p>Metallurgical reference and data.</p>
+    `,
+
+    defects: `
+        <h2>Defect Library</h2>
+        <p>Foundry defect documentation.</p>
+    `,
+
+    records: `
+        <h2>Engineering Records</h2>
+        <p>Engineering activity records.</p>
+    `
+};
+
+// SPA Navigation Function
+function navigateTo(page) {
+    const mainContent = document.getElementById("main-content");
+
+    if (!mainContent) return;
+
+    if (!pages[page]) {
+        page = "dashboard";
+    }
+
+    mainContent.innerHTML = pages[page];
+
+    // Update active navigation
+    document.querySelectorAll("[data-page]").forEach(item => {
+        item.classList.toggle(
+            "active",
+            item.dataset.page === page
+        );
+    });
+
+    // Update browser URL
+    history.pushState({ page }, "", "#" + page);
+}
+
+// Handle browser back and forward
+window.addEventListener("popstate", () => {
+    const page = location.hash.replace("#", "") || "dashboard";
+    navigateTo(page);
+});
