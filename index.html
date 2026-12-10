@@ -1,96 +1,77 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal foundry engineering workspace for process control, metallurgy, defect analysis, calculators, and production records.">
     <title>Foundry Engineering Hub</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
-
     <div class="app-container">
-
         <aside class="sidebar">
-            <h2>
-    <span id="greeting">Welcome</span> to Foundry Engineering Hub
-</h2>
+            <h2><span id="greeting">Welcome</span> to Foundry Engineering Hub</h2>
             <p>Engineering Workspace</p>
 
-            <nav>
-                <a href="#">Overview</a>
-                <a href="#">Calculator</a>
-                <a href="#">Metallurgy</a>
-                <a href="#">Defect Library</a>
-                <a href="#">Coating Trial</a>
-                <a href="#">Process Control</a>
-                <a href="#">Production</a>
-                <a href="#">Engineering Records</a>
+            <nav aria-label="Main navigation">
+                <a href="#dashboard" data-page="dashboard" class="active">Overview</a>
+                <a href="#calculator" data-page="calculator">Calculator</a>
+                <a href="#metallurgy" data-page="metallurgy">Metallurgy</a>
+                <a href="#defects" data-page="defects">Defect Library</a>
+                <a href="#coating" data-page="coating">Coating Trial</a>
+                <a href="#process-control" data-page="process-control">Process Control</a>
+                <a href="#production" data-page="production">Production</a>
+                <a href="#records" data-page="records">Engineering Records</a>
             </nav>
         </aside>
 
         <main class="main-content" id="main-content">
-
             <header class="topbar">
                 <div>
-    <h1>Engineering Dashboard</h1>
-    <p id="current-date"></p>
-</div>
+                    <h1 id="page-title">Engineering Dashboard</h1>
+                    <p id="current-date"></p>
+                </div>
                 <span>Foundry Engineering Hub</span>
             </header>
 
-            <section class="welcome">
-                <h2>Welcome to Foundry Engineering Hub</h2>
-                <p>
-                    Your integrated workspace for foundry
-                    process engineering and improvement.
-                </p>
-            </section>
+            <div id="page-content">
+                <section class="welcome">
+                    <h2>Welcome to Foundry Engineering Hub</h2>
+                    <p>Your integrated workspace for foundry process engineering and improvement.</p>
+                </section>
 
-            <section class="dashboard-grid">
+                <section class="dashboard-grid" aria-label="Engineering modules">
+                    <a class="card" href="#calculator" data-page="calculator">
+                        <h3>Calculator</h3>
+                        <p>Engineering calculation tools</p>
+                    </a>
+                    <a class="card" href="#metallurgy" data-page="metallurgy">
+                        <h3>Metallurgy</h3>
+                        <p>Material and metallurgical references</p>
+                    </a>
+                    <a class="card" href="#defects" data-page="defects">
+                        <h3>Defect Library</h3>
+                        <p>Casting defect analysis database</p>
+                    </a>
+                    <a class="card" href="#coating" data-page="coating">
+                        <h3>Coating Trial</h3>
+                        <p>Coating evaluation and comparison</p>
+                    </a>
+                    <a class="card" href="#process-control" data-page="process-control">
+                        <h3>Process Control</h3>
+                        <p>Foundry process parameters</p>
+                    </a>
+                    <a class="card" href="#production" data-page="production">
+                        <h3>Production</h3>
+                        <p>Production engineering analysis</p>
+                    </a>
+                </section>
+            </div>
 
-                <div class="card">
-                    <h3>Calculator</h3>
-                    <p>Engineering calculation tools</p>
-                </div>
-
-                <div class="card">
-                    <h3>Metallurgy</h3>
-                    <p>Material and metallurgical references</p>
-                </div>
-
-                <div class="card">
-                    <h3>Defect Library</h3>
-                    <p>Casting defect analysis database</p>
-                </div>
-
-                <div class="card">
-                    <h3>Coating Trial</h3>
-                    <p>Coating evaluation and comparison</p>
-                </div>
-
-                <div class="card">
-                    <h3>Process Control</h3>
-                    <p>Foundry process parameters</p>
-                </div>
-
-                <div class="card">
-                    <h3>Production</h3>
-                    <p>Production engineering analysis</p>
-                </div>
-
-            </section>
-
-            <footer>
-                Foundry Engineering Hub | Personal Engineering Workspace
-            </footer>
-
+            <footer>Foundry Engineering Hub | Personal Engineering Workspace</footer>
         </main>
-
     </div>
 
     <script src="assets/js/main.js"></script>
-
 </body>
 </html>
